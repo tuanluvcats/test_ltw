@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QuanLyBanHangModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tbl_HoaDon">
+    <Key>
+      <PropertyRef Name="MaHoaDon" />
+    </Key>
+    <Property Name="MaHoaDon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NgayHoaDon" Type="DateTime" Precision="3" />
+    <Property Name="MaKH" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="NgayGiao" Type="DateTime" Precision="3" />
+    <Property Name="TinhTrang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="tbl_KhachHang" Relationship="Self.FK_HoaDon_KhachHang" FromRole="tbl_HoaDon" ToRole="tbl_KhachHang" />
+    <NavigationProperty Name="tbl_ChiTiet" Relationship="QuanLyBanHangModel.FK_ChiTiet_HoaDon" FromRole="tbl_HoaDon" ToRole="tbl_ChiTiet" />
+  </EntityType>
+  <EntityType Name="tbl_KhachHang">
+    <Key>
+      <PropertyRef Name="MaKhachHang" />
+    </Key>
+    <Property Name="MaKhachHang" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenKH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="tbl_HoaDon" Relationship="Self.FK_HoaDon_KhachHang" FromRole="tbl_KhachHang" ToRole="tbl_HoaDon" />
+  </EntityType>
+  <EntityType Name="tbl_SanPham">
+    <Key>
+      <PropertyRef Name="MaSanPham" />
+    </Key>
+    <Property Name="MaSanPham" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Dongia" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="HinhAnh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="SoLuongTon" Type="Int32" />
+    <NavigationProperty Name="tbl_ChiTiet" Relationship="QuanLyBanHangModel.FK_ChiTiet_SanPham" FromRole="tbl_SanPham" ToRole="tbl_ChiTiet" />
+  </EntityType>
+  <Association Name="FK_HoaDon_KhachHang">
+    <End Role="tbl_KhachHang" Type="Self.tbl_KhachHang" Multiplicity="0..1" />
+    <End Role="tbl_HoaDon" Type="Self.tbl_HoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_KhachHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Principal>
+      <Dependent Role="tbl_HoaDon">
+        <PropertyRef Name="MaKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QuanLyBanHangEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tbl_HoaDon" EntityType="Self.tbl_HoaDon" />
+    <EntitySet Name="tbl_KhachHang" EntityType="Self.tbl_KhachHang" />
+    <EntitySet Name="tbl_SanPham" EntityType="Self.tbl_SanPham" />
+    <AssociationSet Name="FK_HoaDon_KhachHang" Association="Self.FK_HoaDon_KhachHang">
+      <End Role="tbl_KhachHang" EntitySet="tbl_KhachHang" />
+      <End Role="tbl_HoaDon" EntitySet="tbl_HoaDon" />
+    </AssociationSet>
+    <EntitySet Name="tbl_ChiTiet" EntityType="QuanLyBanHangModel.tbl_ChiTiet" />
+    <AssociationSet Name="FK_ChiTiet_HoaDon" Association="QuanLyBanHangModel.FK_ChiTiet_HoaDon">
+      <End Role="tbl_HoaDon" EntitySet="tbl_HoaDon" />
+      <End Role="tbl_ChiTiet" EntitySet="tbl_ChiTiet" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ChiTiet_SanPham" Association="QuanLyBanHangModel.FK_ChiTiet_SanPham">
+      <End Role="tbl_SanPham" EntitySet="tbl_SanPham" />
+      <End Role="tbl_ChiTiet" EntitySet="tbl_ChiTiet" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="tbl_ChiTiet">
+    <Key>
+      <PropertyRef Name="MaHD" />
+      <PropertyRef Name="MaSP" />
+    </Key>
+    <Property Name="MaHD" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="MaSP" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="SoLuong" Type="Int32" />
+    <Property Name="NgayThanhToan" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="tbl_HoaDon" Relationship="QuanLyBanHangModel.FK_ChiTiet_HoaDon" FromRole="tbl_ChiTiet" ToRole="tbl_HoaDon" />
+    <NavigationProperty Name="tbl_SanPham" Relationship="QuanLyBanHangModel.FK_ChiTiet_SanPham" FromRole="tbl_ChiTiet" ToRole="tbl_SanPham" />
+  </EntityType>
+  <Association Name="FK_ChiTiet_HoaDon">
+    <End Type="QuanLyBanHangModel.tbl_HoaDon" Role="tbl_HoaDon" Multiplicity="1" />
+    <End Type="QuanLyBanHangModel.tbl_ChiTiet" Role="tbl_ChiTiet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_HoaDon">
+        <PropertyRef Name="MaHoaDon" />
+      </Principal>
+      <Dependent Role="tbl_ChiTiet">
+        <PropertyRef Name="MaHD" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ChiTiet_SanPham">
+    <End Type="QuanLyBanHangModel.tbl_SanPham" Role="tbl_SanPham" Multiplicity="1" />
+    <End Type="QuanLyBanHangModel.tbl_ChiTiet" Role="tbl_ChiTiet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_SanPham">
+        <PropertyRef Name="MaSanPham" />
+      </Principal>
+      <Dependent Role="tbl_ChiTiet">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

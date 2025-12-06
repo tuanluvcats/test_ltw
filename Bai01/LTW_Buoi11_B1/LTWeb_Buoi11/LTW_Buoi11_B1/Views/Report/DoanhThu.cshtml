@@ -1,0 +1,53 @@
+﻿@model List<LTW_Buoi11_B1.Models.tbl_HoaDon>
+
+@{
+    ViewBag.Title = "DoanhThu";
+}
+
+<h2>Báo cáo doanh thu</h2>
+
+<form method="get" action="@Url.Action("DoanhThu", "Report")" class="row g-3 mb-4">
+    <div class="col-auto">
+        <label>Từ ngày:</label>
+        <input type="date" name="fromDate" class="form-control"
+               value="@(ViewBag.fromdate != null ? ((DateTime)ViewBag.fromdate).ToString("yyyy-MM-dd") : "")" />
+    </div>
+    <div class="col-auto">
+        <label>Đến ngày:</label>
+        <input type="date" name="toDate" class="form-control"
+               value="@(ViewBag.todate != null ? ((DateTime)ViewBag.todate).ToString("yyyy-MM-dd") : "")" />
+    </div>
+    <div class="col-auto align-self-end">
+        <button type="submit" class="btn btn-primary">Xem báo cáo</button>
+    </div>
+</form>
+
+<div class="alert alert-info">
+    <h4>Tổng doanh thu: @string.Format("{0:#,0} VNĐ", ViewBag.tongthu)</h4>
+    <p>Số lượng đơn hàng: @Model.Count</p>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã HĐ</th>
+            <th>Ngày đặt</th>
+            <th>Khách hàng</th>
+            <th>Trị giá hóa đơn</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var triGia = item.tbl_ChiTiet.Sum(c => c.SoLuong * c.tbl_SanPham.Dongia);
+            <tr>
+                <td>@item.MaHoaDon</td>
+                <td>@string.Format("{0:dd/MM/yyyy}", item.NgayHoaDon)</td>
+                <td>@(item.tbl_KhachHang != null ? item.tbl_KhachHang.TenKH : "Khách vãng lai")</td>
+                <td style="color:red; font-weight:bold">
+                    @string.Format("{0:#,0}", triGia)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

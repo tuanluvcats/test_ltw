@@ -1,0 +1,101 @@
+﻿@model Buoi11_Bai02.Models.Cart
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<h2 class="mb-4">Giỏ hàng của bạn</h2>
+
+@using (Html.BeginForm("UpdateCart", "Cart", FormMethod.Post))
+{
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr class="table-light">
+                                <th scope="col">Sản phẩm</th>
+                                <th scope="col" class="text-center">Giá</th>
+                                <th scope="col" class="text-center">Số lượng</th>
+                                <th scope="col" class="text-end">Tổng cộng</th>
+                                <th scope="col" class="text-center">Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.list.Count > 0)
+                            {
+                                foreach (var i in Model.list)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@Url.Content("~/Content/images/products/"+i.Anh)" class="me-3" alt="@i.TenSP" width="50">
+                                                <span class="fw-bold">@i.TenSP</span>
+
+                                                <input type="hidden" name="maSP" value="@i.MaSP" />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">@i.Gia.ToString("N0") VNĐ</td>
+
+                                        <td class="text-center">
+                                            <input type="number" min="1" name="txtSoLuong" value="@i.SoLuong" class="form-control text-center" style="width: 80px; margin: 0 auto;" />
+                                        </td>
+
+                                        <td class="text-end fw-bold">@i.ThanhTien.ToString("N0") VNĐ</td>
+                                        <td class="text-center">
+                                            <a href="@Url.Action("Xoa", "Cart", new { id = i.MaSP })" class="btn btn-sm btn-outline-danger">Xóa</a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center">Giỏ hàng trống</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+                        </a>
+
+                        <div>
+                            <a href="@Url.Action("XoaTatCa", "Cart")" class="btn btn-danger me-2" onclick="return confirm('Bạn có chắc muốn xóa hết giỏ hàng?');">
+                                Xóa tất cả
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">Cập nhật Giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Tóm tắt đơn hàng
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tổng tiền hàng:</span>
+                        <span class="fw-bold">@Model.TongThanhTien().ToString("N0") VNĐ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Phí vận chuyển:</span>
+                        <span class="fw-bold">0 VNĐ</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3 text-danger fs-5">
+                        <span class="fw-bold">TỔNG THANH TOÁN:</span>
+                        <span class="fw-bold">@Model.TongThanhTien().ToString("N0") VNĐ</span>
+                    </div>
+                    <a href="@Url.Action("ThanhToan", "Cart")" class="btn btn-success w-100 btn-lg">Tiến hành Thanh toán</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,2 @@
+E:\LuuDuLieuSinhVien\AnhTuan\LTW-Buoi-11\Bai02\Buoi11_Bai02\LTW_Buoi11_Bai2\obj\Debug\LTW_Buoi11_Bai2.csproj.AssemblyReference.cache
+E:\LuuDuLieuSinhVien\AnhTuan\LTW-Buoi-11\Bai02\Buoi11_Bai02\LTW_Buoi11_Bai2\obj\Debug\LTW_Buoi11_Bai2.csproj.CoreCompileInputs.cache

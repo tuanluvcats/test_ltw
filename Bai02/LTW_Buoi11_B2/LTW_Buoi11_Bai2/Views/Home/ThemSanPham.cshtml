@@ -1,0 +1,76 @@
+﻿@model Buoi11_Bai02.Models.SanPham
+@{
+    ViewBag.Title = "ThemSanPham";
+}
+
+<h2>Nhập Thông Tin</h2>
+
+@using (Html.BeginForm("ThemSanPham", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="row p-2 m-2">
+            <div class="col-md-6">
+                <div>
+                    <label>Tên sản phẩm:</label>
+                </div>
+                <div>
+                    @Html.TextBoxFor(model => model.TenSanPham, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.TenSanPham)
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div>
+                    <label>Đơn giá:</label>
+                </div>
+                <div>
+                    @Html.TextBoxFor(model => model.Gia, new { @class = "form-control", type = "number" })
+                    @Html.ValidationMessageFor(model => model.Gia)
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div>
+                    <label>Loại Sản Phẩm:</label>
+                </div>
+                <div>
+                    @Html.DropDownListFor(model => model.MaDanhMuc, ViewBag.ListLoai as SelectList, "-- Chọn loại sản phẩm --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MaDanhMuc)
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div>
+                    <label>Hình Đại Diện</label>
+                </div>
+                <div>
+                    <input type="file" name="fileupload" id="fileupload" class="form-control-file" />
+                    <small class="form-text text-muted">Chọn hình ảnh đại diện cho sản phẩm</small>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div>
+                    <label>Mô Tả: </label>
+                </div>
+                <div>
+                    @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = "4" })
+                    @Html.ValidationMessageFor(model => model.MoTa)
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div>
+                    <label>Số lượng tồn:</label>
+                </div>
+                <div>
+                    @Html.TextBoxFor(model => model.SoLuongTon, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.SoLuongTon)
+                </div>
+            </div>
+
+            <div class="col-md-12 mt-3">
+                <button type="submit" class="btn btn-primary">Lưu Sản Phẩm</button>
+            </div>
+        </div>
+    </div>
+}

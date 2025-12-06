@@ -1,0 +1,13 @@
+﻿@model List<LTWeb_Bai03.Models.DanhMuc>
+
+<ul style="list-style:none; padding-left:0; margin-bottom:0;">
+    @foreach (var i in Model)
+    {
+        <li style="padding: 8px 15px; font-size: 0.9em;">
+            <a href="@Url.Action("TimKiemTheoDanhMuc", "Home", new { id = i.MaDanhMuc })"
+               style="color: #343a40; text-decoration: none;">
+                @i.TenDanhMuc
+            </a>
+        </li>
+    }
+</ul>

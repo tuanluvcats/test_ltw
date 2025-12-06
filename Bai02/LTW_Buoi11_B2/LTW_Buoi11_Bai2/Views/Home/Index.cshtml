@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Buoi11_Bai02.Models.SanPham>
+
+@{
+    ViewBag.Title = "Trang chủ";
+}
+
+<style>
+
+    .product-img {
+        height: 250px; 
+        object-fit: contain; 
+        padding: 10px;
+    }
+    .card:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transform: translateY(-2px);
+        transition: 0.3s;
+    }
+</style>
+
+<div class="row">
+    @foreach (var i in Model)
+    {
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="@Url.Content("~/Content/images/products/" + i.HinhDaiDien)"
+                     class="card-img-top product-img"
+                     alt="@i.TenSanPham">
+
+                <div class="card-body d-flex flex-column text-center">
+                    <h6 class="card-title text-truncate" title="@i.TenSanPham">
+                        @i.TenSanPham
+                    </h6>
+
+                    <p class="text-danger fw-bold mb-3">
+                        @string.Format("{0:N0} VNĐ", i.Gia)
+                    </p>
+
+                    <div class="mt-auto">
+                        <div class="d-grid gap-2">
+                            <a href="@Url.Action("Details", "Home", new { id = i.MaSanPham })"
+                               class="btn btn-outline-primary btn-sm">
+                                Xem chi tiết
+                            </a>
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = i.MaSanPham })"
+                               class="btn btn-success btn-sm">
+                                <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

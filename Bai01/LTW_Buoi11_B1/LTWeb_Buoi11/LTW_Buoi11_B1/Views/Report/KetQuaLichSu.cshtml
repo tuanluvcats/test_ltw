@@ -1,0 +1,44 @@
+﻿@model List<LTWeb_Buoi11.Models.tbl_HoaDon>
+@{ ViewBag.Title = "Lịch sử mua hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3>Lịch sử mua hàng của: @(ViewBag.KhachHang.TenKH)</h3>
+<p>SĐT: @(ViewBag.KhachHang.SoDienThoai)</p>
+<hr />
+
+@if (Model.Count == 0)
+{
+    <p>Bạn chưa có đơn hàng nào.</p>
+}
+else
+{
+    foreach (var donHang in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header bg-light">
+                <b>Đơn hàng: #@donHang.MaHoaDon</b> - Ngày: @string.Format("{0:dd/MM/yyyy}", donHang.NgayHoaDon)
+                <span class="float-end badge bg-secondary">@donHang.TinhTrang</span>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-borderless">
+                    @foreach (var ct in donHang.tbl_ChiTiet)
+                    {
+                        <tr>
+                            <td>- @ct.tbl_SanPham.TenSP</td>
+                            <td>x @ct.SoLuong</td>
+                            <td class="text-end">@string.Format("{0:#,0}", ct.tbl_SanPham.Dongia * ct.SoLuong) đ</td>
+                        </tr>
+                    }
+                    <tr style="border-top:1px dashed #ccc">
+                        <td colspan="2"><b>Tổng tiền:</b></td>
+                        <td class="text-end text-danger font-weight-bold">
+                            @string.Format("{0:#,0} đ", donHang.tbl_ChiTiet.Sum(x => x.SoLuong * x.tbl_SanPham.Dongia))
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+}
+<a href="@Url.Action("TraCuuDonHang")" class="btn btn-secondary">Quay lại</a>
